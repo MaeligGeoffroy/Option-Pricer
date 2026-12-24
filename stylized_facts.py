@@ -16,7 +16,6 @@ print(f"Days beyon 4 std: {n_extreme} observed vs {expected:.2f} expected if nor
 x = np.linspace(r.min(), r.max(), 400)
 plt.hist(r, bins=150, density=True, alpha=0.6, label="SPY daily log-returns")
 plt.plot(x, stats.norm.pdf(x, r.mean(), r.std()), label="Normal fit")
-plt.yscale("log")
 plt.title("Fat tails: SPY returns vs normal (log scale)")
 plt.legend()
 plt.savefig("fat_tails.png", dpi=150)
