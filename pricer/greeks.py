@@ -34,8 +34,24 @@ def fd_delta(S, K, T, r , sigma, q = 0.0, option = "call", h = 0.01):
     down = bs_price(S - h, K, T, r, sigma, q, option)
     return (up - down) / (2 * h)
 
-def fd_gamma(S, K, T, r , sigma, q = 0.0, option = "call", h = 0.01):
-    up = bs_price(S + h, K, T, r, sigma, q, option)
-    mid = bs_price(S, K, T, r, sigma, q, option)
-    down = bs_price(S - h, K, T, r, sigma, q, option)
+def fd_gamma(S, K, T, r , sigma, q = 0.0, h = 0.01):
+    up = bs_price(S + h, K, T, r, sigma, q)
+    mid = bs_price(S, K, T, r, sigma, q)
+    down = bs_price(S - h, K, T, r, sigma, q)
     return (up - 2 * mid + down) / h ** 2
+
+def fd_theta(S, K, T, r , sigma, q = 0.0, option = "call", h = 1e-4):
+    up = bs_price(S, K, T + h, r, sigma, q, option)
+    down = bs_price(S, K, T - h, r, sigma, q, option)
+    return -(up - down) / (2 * h)
+
+def fd_vega(S, K, T, r , sigma, q = 0.0, option = "call", h = 1e-4):
+    up = bs_price(S, K, T, r, sigma + h, q, option)
+    down = bs_price(S, K, T, r, sigma - h, q, option)
+    return (up - down) / (2 * h)
+
+def fd_rho(S, K, T, r , sigma, q = 0.0, option = "call", h = 1e-4):
+    up = bs_price(S, K, T, r + h, sigma, q, option)
+    down = bs_price(S, K, T, r - h, sigma, q, option)
+    return (up - down) / (2 * h)
+
